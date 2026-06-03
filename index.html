@@ -1,0 +1,141 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch Video</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:#000;
+}
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1600&auto=format&fit=crop') center/cover;
+    filter:blur(10px) brightness(0.4);
+    transform:scale(1.1);
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:400px;
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+}
+
+h1{
+    color:white;
+    margin-bottom:15px;
+    font-size:30px;
+}
+
+p{
+    color:#ddd;
+    margin-bottom:20px;
+    font-size:15px;
+}
+
+.countdown{
+    color:#ff3355;
+    font-size:42px;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:none;
+    padding:15px 35px;
+    background:#ff0033;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    background:#ff1f4d;
+}
+
+.alt{
+    display:block;
+    margin-top:20px;
+    color:#ccc;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.alt:hover{
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+    <h1>🎬 Watch Video</h1>
+
+    <p>Silakan tunggu beberapa detik untuk melanjutkan.</p>
+
+    <div class="countdown" id="count">5</div>
+
+    <a class="btn" id="watchBtn"
+       href="https://videy.co/v/?id=A7lAWCn11"
+       target="_blank">
+       VIEW VIDEO
+    </a>
+
+    <a class="alt"
+       href="https://videy.co/v/?id=A7lAWCn11"
+       target="_blank">
+       Alternative Link
+    </a>
+</div>
+
+<script>
+let time = 5;
+
+const count = document.getElementById("count");
+const button = document.getElementById("watchBtn");
+
+const timer = setInterval(() => {
+    time--;
+    count.innerHTML = time;
+
+    if(time <= 0){
+        clearInterval(timer);
+        count.style.display = "none";
+        button.style.display = "inline-block";
+    }
+},1000);
+</script>
+
+</body>
+</html>
+```
